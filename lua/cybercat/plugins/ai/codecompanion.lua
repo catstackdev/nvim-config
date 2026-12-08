@@ -1,14 +1,29 @@
 -- //ai too
 return {
-	-- "olimorris/codecompanion.nvim",
-	-- dependencies = {
-	-- 	"nvim-lua/plenary.nvim",
-	-- 	"nvim-treesitter/nvim-treesitter",
-	-- },
-	-- opts = {
-	-- 	-- NOTE: The log_level is in `opts.opts`
+	-- {
+	-- 	"olimorris/codecompanion.nvim",
+	-- 	dependencies = {
+	-- 		"nvim-lua/plenary.nvim",
+	-- 		"nvim-treesitter/nvim-treesitter",
+	-- 	},
 	-- 	opts = {
-	-- 		log_level = "DEBUG", -- or "TRACE"
+	-- 		interactions = {
+	-- 			chat = {
+	-- 				adapter = "claude_code",
+	-- 			},
+	-- 		},
+	-- 	},
+	-- 	keys = {
+	-- 		{
+	-- 			"<leader>ac",
+	-- 			"<cmd>CodeCompanionChat<cr>",
+	-- 			desc = "Claude Code (ACP)",
+	-- 		},
+	-- 		{
+	-- 			"<leader>aa",
+	-- 			"<cmd>CodeCompanionActions<cr>",
+	-- 			desc = "CodeCompanion Actions",
+	-- 		},
 	-- 	},
 	-- },
 }

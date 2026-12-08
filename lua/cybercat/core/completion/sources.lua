@@ -3,8 +3,8 @@ local M = {}
 function M.get_default_sources()
 	return {
 		{ name = "copilot", group_index = 1, keyword_length = 0 },
-		{ name = "codeium", group_index = 1, keyword_length = 0 },
-		{ name = "supermaven", group_index = 1, keyword_length = 0 },
+		-- { name = "codeium", group_index = 1, keyword_length = 0 },
+		-- { name = "supermaven", group_index = 1, keyword_length = 0 },
 		{ name = "nvim_lsp", group_index = 1 },
 		{ name = "nvim_lsp_signature_help", group_index = 1 },
 		{ name = "lsp_sources", group_index = 2 },

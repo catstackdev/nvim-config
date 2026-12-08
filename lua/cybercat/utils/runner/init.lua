@@ -18,6 +18,8 @@ local languageModules = {
 	"javascript",
 	"shell",
 	"lua",
+	"sql",
+	"graphql", -- using api cli
 }
 
 ---@class RunnerContext

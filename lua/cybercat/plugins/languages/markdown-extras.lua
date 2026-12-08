@@ -1,6 +1,7 @@
 -- Extra markdown enhancements beyond render-markdown
 return {
 	-- Render markdown images in terminal
+	-- enabled = true,
 	{
 		"3rd/image.nvim",
 		ft = { "markdown", "norg" },

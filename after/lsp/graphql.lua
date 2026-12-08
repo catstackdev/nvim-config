@@ -1,4 +1,4 @@
 return {
-	filetypes = { "graphql", "gql" },
+	filetypes = { "graphql", "gql", "graphqlls" },
 	-- filetypes = { "graphql", "gql", "svelte", "typescriptreact", "javascriptreact" },
 }

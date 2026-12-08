@@ -1,4 +1,5 @@
 return {
+
 	-- "jackMort/ChatGPT.nvim",
 	-- event = "VeryLazy",
 	-- dependencies = {

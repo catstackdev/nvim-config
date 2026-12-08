@@ -82,6 +82,8 @@ return {
 				"js-debug-adapter",
 				"debugpy", -- Python debugger (for FastAPI debugging)
 				"codelldb", -- Rust/C debugger
+				"shellcheck",
+				"sqlfluff",
 			},
 			run_on_start = true, -- run on startup
 		})

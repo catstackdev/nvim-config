@@ -35,4 +35,5 @@ return {
 	{ "<leader>u", group = "ui / undo", icon = icon(0xf1fc, "purple") },
 	{ "<leader>w", group = "write / session", icon = icon(0xf017, "azure") },
 	{ "<leader>x", group = "trouble / diagnostics", icon = icon(0xf071, "red") },
+	{ "<leader>y", group = "yank", icon = icon(0xf0c5, "green") },
 }

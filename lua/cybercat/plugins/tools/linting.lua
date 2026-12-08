@@ -82,6 +82,22 @@ return {
 			markdown = { "cspell" },
 			text = { "cspell" },
 			html = { "cspell" },
+
+			-- -- Shell
+			-- sh = { "shellcheck" },
+			-- bash = { "shellcheck" },
+			-- -- Zsh: native syntax validation
+			-- zsh = { "zsh" },
+
+			-- SQL
+			sql = { "sqlfluff" },
+
+			-- Rust: Clippy is handled by rust-analyzer (recommended)
+			-- rustup component add clippy
+			-- rust = { "clippy" }, // no need by vim on after/lsp/rust_analyzer.lua
+			graphql = { "eslint_d" },
+			gql = { "eslint_d" },
+			graphqlls = { "eslint_d" },
 		}
 
 		local lint_augroup = vim.api.nvim_create_augroup("lint", { clear = true })

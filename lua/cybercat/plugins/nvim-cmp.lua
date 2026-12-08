@@ -69,41 +69,38 @@ return {
 			end,
 		},
 
-		{
-			"Exafunction/codeium.nvim",
-
-			enabled = true,
-			dependencies = {
-				"nvim-lua/plenary.nvim",
-				"hrsh7th/nvim-cmp",
-			},
-			config = function()
-				require("codeium").setup({
-					filetypes = {
-						-- filetypes = {
-						python = true,
-						javascript = true,
-						typescript = true,
-						lua = true,
-						go = true,
-						rust = true,
-						c = true,
-						cpp = true,
-						java = true,
-						php = true,
-						ruby = true,
-						sh = true,
-						sql = true,
-						yaml = true,
-						json = true,
-						html = true,
-						css = true,
-						markdown = true,
-					},
-					-- },
-				})
-			end,
-		},
+		-- {
+		-- 	"Exafunction/windsurf.nvim",
+		-- 	enabled = true,
+		-- 	dependencies = {
+		-- 		"nvim-lua/plenary.nvim",
+		-- 		"hrsh7th/nvim-cmp",
+		-- 	},
+		-- 	config = function()
+		-- 		require("codeium").setup({
+		-- 			filetypes = {
+		-- 				python = true,
+		-- 				javascript = true,
+		-- 				typescript = true,
+		-- 				lua = true,
+		-- 				go = true,
+		-- 				rust = true,
+		-- 				c = true,
+		-- 				cpp = true,
+		-- 				java = true,
+		-- 				php = true,
+		-- 				ruby = true,
+		-- 				sh = true,
+		-- 				sql = true,
+		-- 				yaml = true,
+		-- 				json = true,
+		-- 				html = true,
+		-- 				css = true,
+		-- 				markdown = true,
+		-- 			},
+		-- 		})
+		-- 	end,
+		-- },
 
 		-- UI/Visual enhancements
 		"onsails/lspkind.nvim",
@@ -131,20 +128,20 @@ return {
 		"mhartington/vim-angular2-snippets",
 		-- 🧠 Supermaven AI completion
 		-- Supermaven AI completion (recommended: use only this one)
-		{
-			"supermaven-inc/supermaven-nvim",
-			event = "InsertEnter",
-			enabled = true,
-			config = function()
-				require("supermaven-nvim").setup({
-					keymaps = {
-						accept_suggestion = "<C-y>",
-						clear_suggestion = "<C-]>",
-						accept_word = "<C-j>",
-					},
-				})
-			end,
-		},
+		-- {
+		-- 	"supermaven-inc/supermaven-nvim",
+		-- 	event = "InsertEnter",
+		-- 	enabled = true,
+		-- 	config = function()
+		-- 		require("supermaven-nvim").setup({
+		-- 			keymaps = {
+		-- 				accept_suggestion = "<C-y>",
+		-- 				clear_suggestion = "<C-]>",
+		-- 				accept_word = "<C-j>",
+		-- 			},
+		-- 		})
+		-- 	end,
+		-- },
 	},
 	config = function()
 		local cmp = require("cmp")

@@ -1,0 +1,391 @@
+-- lua/plugins/completion.lua
+
+return {
+	-- Compatibility layer for existing nvim-cmp sources
+	{
+		"saghen/blink.compat",
+		version = "2.*",
+		lazy = true,
+		opts = {},
+	},
+
+	-- Main completion engine
+	{
+		"saghen/blink.cmp",
+		version = "1.*",
+		event = { "InsertEnter", "CmdlineEnter" },
+
+		dependencies = {
+			"saghen/blink.lib",
+			"rafamadriz/friendly-snippets",
+
+			-- Snippet engine
+			{
+				"L3MON4D3/LuaSnip",
+				version = "v2.*",
+				build = "make install_jsregexp",
+				dependencies = {
+					"rafamadriz/friendly-snippets",
+				},
+			},
+
+			-- Existing cmp sources via blink.compat
+			"uga-rosa/cmp-dictionary",
+			"f3fora/cmp-spell",
+			"hrsh7th/cmp-nvim-lua",
+			"hrsh7th/cmp-emoji",
+			"rcarriga/cmp-dap",
+			"David-Kunz/cmp-npm",
+
+			-- GitHub Copilot
+			{
+				"zbirenbaum/copilot.lua",
+				cmd = "Copilot",
+				event = "InsertEnter",
+				config = function()
+					require("copilot").setup({
+						panel = { enabled = false },
+						suggestion = { enabled = false },
+
+						filetypes = {
+							yaml = false,
+							markdown = false,
+							help = false,
+							gitcommit = false,
+							gitrebase = false,
+							hgcommit = false,
+							svn = false,
+							cvs = false,
+
+							-- Avoid UTF-16 / UTF-8 position conflicts
+							glsl = false,
+							wgsl = false,
+							frag = false,
+							vert = false,
+							comp = false,
+
+							["."] = false,
+						},
+
+						copilot_node_command = "node",
+					})
+				end,
+			},
+
+			{
+				"zbirenbaum/copilot-cmp",
+				dependencies = { "zbirenbaum/copilot.lua" },
+				config = function()
+					require("copilot_cmp").setup()
+				end,
+			},
+
+			-- Existing UI / web tooling
+			{
+				"windwp/nvim-ts-autotag",
+				config = true,
+			},
+			{
+				"NvChad/nvim-colorizer.lua",
+				opts = {
+					user_default_options = {
+						mode = "virtualtext",
+						tailwind = true,
+					},
+				},
+			},
+
+			"mhartington/vim-angular2-snippets",
+		},
+
+		opts = {
+			-- Completion mappings
+			keymap = {
+				preset = "default",
+				["<Tab>"] = {
+					"select_next",
+					"snippet_forward",
+					"fallback",
+				},
+				["<S-Tab>"] = {
+					"select_prev",
+					"snippet_backward",
+					"fallback",
+				},
+				["<CR>"] = {
+					"accept",
+					"fallback",
+				},
+				["<C-Space>"] = {
+					"show",
+					"show_documentation",
+					"hide_documentation",
+				},
+			},
+
+			-- Keep your LuaSnip setup
+			snippets = {
+				preset = "luasnip",
+			},
+
+			-- Signature help replaces cmp-nvim-lsp-signature-help
+			signature = {
+				enabled = true,
+				window = {
+					border = "rounded",
+				},
+			},
+
+			completion = {
+				accept = {
+					auto_brackets = {
+						enabled = true,
+					},
+				},
+
+				list = {
+					selection = {
+						preselect = false,
+						auto_insert = false,
+					},
+				},
+
+				menu = {
+					border = "rounded",
+					max_height = 15,
+
+					draw = {
+						columns = {
+							{ "kind_icon", "label", gap = 1 },
+							{ "kind" },
+							{ "source_name" },
+						},
+					},
+				},
+
+				documentation = {
+					auto_show = true,
+					auto_show_delay_ms = 300,
+					window = {
+						border = "rounded",
+					},
+				},
+
+				ghost_text = {
+					enabled = true,
+				},
+			},
+
+			-- Native Blink sources + compatibility providers
+			sources = {
+				default = {
+					"lsp",
+					"path",
+					"snippets",
+					"buffer",
+					"dictionary",
+					"spell",
+					"emoji",
+					"nvim_lua",
+					"copilot",
+				},
+
+				per_filetype = {
+					markdown = {
+						"buffer",
+						"dictionary",
+						"spell",
+						"emoji",
+					},
+
+					text = {
+						"buffer",
+						"dictionary",
+						"spell",
+					},
+
+					gitcommit = {
+						"buffer",
+						"git",
+						"emoji",
+					},
+
+					http = {
+						"lsp",
+						"path",
+						"buffer",
+					},
+
+					rest = {
+						"lsp",
+						"path",
+						"buffer",
+					},
+
+					hurl = {
+						"lsp",
+						"path",
+						"buffer",
+					},
+
+					go = {
+						"lsp",
+						"copilot",
+						"snippets",
+						"path",
+						"buffer",
+					},
+
+					javascript = {
+						"lsp",
+						"path",
+						"snippets",
+						"buffer",
+						"npm",
+						"copilot",
+					},
+
+					javascriptreact = {
+						"lsp",
+						"path",
+						"snippets",
+						"buffer",
+						"npm",
+						"copilot",
+					},
+
+					typescript = {
+						"lsp",
+						"path",
+						"snippets",
+						"buffer",
+						"npm",
+						"copilot",
+					},
+
+					typescriptreact = {
+						"lsp",
+						"path",
+						"snippets",
+						"buffer",
+						"npm",
+						"copilot",
+					},
+				},
+
+				providers = {
+					dictionary = {
+						name = "dictionary",
+						module = "blink.compat.source",
+						score_offset = -2,
+					},
+
+					spell = {
+						name = "spell",
+						module = "blink.compat.source",
+						score_offset = -3,
+					},
+
+					emoji = {
+						name = "emoji",
+						module = "blink.compat.source",
+						score_offset = -2,
+					},
+
+					nvim_lua = {
+						name = "nvim_lua",
+						module = "blink.compat.source",
+						score_offset = 5,
+					},
+
+					copilot = {
+						name = "copilot",
+						module = "blink.compat.source",
+						score_offset = -5,
+						async = true,
+					},
+
+					npm = {
+						name = "npm",
+						module = "blink.compat.source",
+						score_offset = 2,
+					},
+
+					git = {
+						name = "git",
+						module = "blink.compat.source",
+					},
+
+					dap = {
+						name = "dap",
+						module = "blink.compat.source",
+					},
+				},
+			},
+
+			-- Rust fuzzy matcher
+			fuzzy = {
+				implementation = "prefer_rust_with_warning",
+				sorts = {
+					"exact",
+					"score",
+					"sort_text",
+				},
+			},
+		},
+
+		config = function(_, opts)
+			local luasnip = require("luasnip")
+
+			-- VSCode snippets
+			require("luasnip.loaders.from_vscode").lazy_load()
+
+			-- Your custom JSON snippets
+			require("luasnip.loaders.from_vscode").lazy_load({
+				paths = vim.fn.stdpath("config") .. "/snippets",
+			})
+
+			-- Your Lua snippets
+			require("luasnip.loaders.from_lua").lazy_load({
+				paths = vim.fn.stdpath("config") .. "/lua/luasnip",
+			})
+
+			luasnip.config.set_config({
+				history = true,
+				updateevents = "TextChanged,TextChangedI",
+				enable_autosnippets = true,
+			})
+
+			require("blink.cmp").setup(opts)
+
+			-- LuaSnip reload
+			vim.api.nvim_create_user_command("LuaSnipReload", function()
+				require("luasnip.loaders.from_lua").load({
+					paths = vim.fn.stdpath("config") .. "/lua/luasnip",
+				})
+				vim.notify("LuaSnip snippets reloaded")
+			end, {})
+
+			-- LuaSnip list
+			vim.api.nvim_create_user_command("LuaSnipList", function()
+				local ft = vim.bo.filetype
+				local snippets = luasnip.get_snippets(ft)
+
+				if not snippets or vim.tbl_isempty(snippets) then
+					vim.notify("No snippets for filetype: " .. ft, vim.log.levels.WARN)
+					return
+				end
+
+				local lines = {
+					"Available snippets for '" .. ft .. "':",
+				}
+
+				for trigger, snip_list in pairs(snippets) do
+					table.insert(lines, "  • " .. trigger .. " (" .. #snip_list .. " variant(s))")
+				end
+
+				vim.notify(table.concat(lines, "\n"), vim.log.levels.INFO)
+			end, {})
+		end,
+	},
+}
