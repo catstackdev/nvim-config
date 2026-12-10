@@ -125,11 +125,14 @@ return {
 					end,
 				},
 			},
-			format_on_save = {
-				lsp_fallback = true,
-				async = false,
-				timeout_ms = 10000,
-			},
+			format_on_save = function(bufnr)
+				local name = vim.api.nvim_buf_get_name(bufnr)
+				--skip
+				if name:find("/.zk/templates/", 1, true) then
+					return nil
+				end
+				return { lsp_fallback = true, timeout_ms = 10000 }
+			end,
 		})
 
 		vim.keymap.set({ "n", "v" }, "<leader>mp", function()
