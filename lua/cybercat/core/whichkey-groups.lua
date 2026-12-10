@@ -36,4 +36,5 @@ return {
 	{ "<leader>w", group = "write / session", icon = icon(0xf017, "azure") },
 	{ "<leader>x", group = "trouble / diagnostics", icon = icon(0xf071, "red") },
 	{ "<leader>y", group = "yank", icon = icon(0xf0c5, "green") },
+	{ "<leader>z", group = "zen / zk notes", icon = icon(0xf48a, "azure") },
 }
