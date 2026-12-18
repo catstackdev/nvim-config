@@ -25,6 +25,20 @@ return {
 			},
 		})
 
+		-- Let IWE handle Markdown links in IWE workspaces.
+		vim.lsp.config("marksman", {
+			root_dir = function(bufnr, on_dir)
+				if
+					vim.bo[bufnr].filetype == "markdown"
+					and vim.fn.executable("iwes") == 1
+					and vim.fs.root(bufnr, ".iwe")
+				then
+					return
+				end
+				on_dir(vim.fs.root(bufnr, { ".marksman.toml", ".git" }))
+			end,
+		})
+
 		mason_lspconfig.setup({
 			-- list of servers for mason to install
 			ensure_installed = {
